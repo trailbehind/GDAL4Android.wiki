@@ -19,7 +19,7 @@ The Android project structure was modernized to align with current standards:
 
 ## 3. Core `build_cpp.sh` Script Updates
 
-The most significant changes were made to the C++ build script to enable cross-compilation on Apple Silicon (aarch64) hosts and to fix linking issues. Details can be found on the [Build Script Overview](Built-Script-Overview) page.
+The most significant changes were made to the C++ build script to enable cross-compilation on Apple Silicon (aarch64) hosts and to fix linking issues. Details can be found on the [Build Script Overview](Build-Script-Overview) page.
 
 -   **Host Architecture Resilience:** The script now automatically detects the host machine's architecture (e.g., `aarch64-apple-darwin` for Apple Silicon, `x86_64-linux-gnu` for Linux) and sets the correct `HOST` variable for build tools like `configure`. This makes the script runnable on different developer machines without manual changes.
 -   **Shared Libraries (`.so`):** The build process was changed to produce shared libraries (`.so`) instead of static archives (`.a`). While static linking is often preferred, it proved difficult to get the final GDAL library to correctly link all of its static dependencies. Building and linking shared libraries resolved these complex linker errors.
